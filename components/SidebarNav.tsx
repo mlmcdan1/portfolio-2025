@@ -2,24 +2,26 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Portfolio" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
+  { id: "home", href: "/#home", label: "Home", color: "color-blue" },
+  { id: "about-me", href: "/about", label: "About Me", color: "color-yellow" },
+  { id: "showcase", href: "/showcase", label: "Showcase", color: "color-red" },
+  { id: "contact", href: "/contact", label: "Contact", color: "" },
 ];
 
 export default function SidebarNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="site-header w-full border-b border-black/10 bg-white/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-8">
         <button
           type="button"
-          className="sm:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-[var(--ink)] transition hover:bg-black/5 focus-ring"
+          className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-[var(--ink)] transition hover:bg-black/5 focus-ring"
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
@@ -41,29 +43,20 @@ export default function SidebarNav() {
             className="h-9 w-9"
           />
           <span className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink)]">Matthew McDaniel</span>
-          <span className="hidden rounded-full border border-black/10 px-3 py-1 text-sm uppercase tracking-[0.35em] text-[var(--muted)] sm:inline-block">
+          <span className="hidden rounded-full border border-black/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)] sm:inline-block">
             Software Engineer
           </span>
         </div>
-        <nav className="hidden sm:flex items-center gap-5 text-sm uppercase tracking-[0.35em] text-[var(--ink)]">
-          {navItems.map((item, index) => (
-            <a
+        <nav className="hidden lg:flex items-center gap-8 text-base leading-5 uppercase tracking-[0.06em] text-[var(--ink)]">
+          {navItems.map((item) => (
+            <Link
               key={item.id}
-              href={`#${item.id}`}
-              className={`transition hover:opacity-70 ${
-                index === 0
-                  ? "color-blue"
-                  : index === 1
-                    ? "color-red"
-                    : index === 2
-                      ? "color-green"
-                      : index === 3
-                        ? "color-yellow"
-                        : ""
-              }`}
+              href={item.href}
+              aria-current={item.href === pathname ? "page" : undefined}
+              className={`navbar-link ${item.color}`}
             >
-              {item.label}
-            </a>
+              <span className="navbar-link-label">{item.label}</span>
+            </Link>
           ))}
         </nav>
       </div>
@@ -72,30 +65,21 @@ export default function SidebarNav() {
           <button
             type="button"
             aria-label="Close menu"
-            className="sm:hidden fixed inset-0 z-40 bg-transparent"
+            className="lg:hidden fixed inset-0 z-40 bg-transparent"
             onClick={() => setIsOpen(false)}
           />
-          <nav className="sm:hidden fixed left-4 right-4 top-[68px] z-50 rounded-2xl border border-black/10 bg-white shadow-[0_16px_40px_-28px_rgba(0,0,0,0.45)]">
-            <div className="flex flex-col px-5 py-6 text-sm uppercase tracking-[0.3em] text-[var(--ink)]">
-              {navItems.map((item, index) => (
-                <a
+          <nav className="lg:hidden fixed left-4 right-4 top-[68px] z-50 rounded-2xl border border-black/10 bg-white shadow-[0_16px_40px_-28px_rgba(0,0,0,0.45)]">
+            <div className="flex flex-col px-5 py-6 text-base leading-5 uppercase tracking-[0.06em] text-[var(--ink)]">
+              {navItems.map((item) => (
+                <Link
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={item.href}
+                  aria-current={item.href === pathname ? "page" : undefined}
                   onClick={() => setIsOpen(false)}
-                  className={`py-3 transition hover:opacity-70 ${
-                    index === 0
-                      ? "color-blue"
-                      : index === 1
-                        ? "color-red"
-                        : index === 2
-                          ? "color-green"
-                          : index === 3
-                            ? "color-yellow"
-                            : ""
-                  }`}
+                  className={`navbar-link py-3 ${item.color}`}
                 >
-                  {item.label}
-                </a>
+                  <span className="navbar-link-label">{item.label}</span>
+                </Link>
               ))}
             </div>
           </nav>

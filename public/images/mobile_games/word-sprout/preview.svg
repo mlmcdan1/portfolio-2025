@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" rx="24" fill="#e6edcf"/>
+  <circle cx="960" cy="120" r="210" fill="#d2dfa9"/>
+  <circle cx="180" cy="700" r="260" fill="#f5f3e9"/>
+  <g fill="none" stroke="#234c35" stroke-width="12" stroke-linecap="round"><path d="M995 560v-105"/><path d="M995 502c-75 0-92-52-92-52 78-16 92 52 92 52Z" fill="#84ad5b"/><path d="M995 480c0-75 72-82 72-82 6 77-72 82-72 82Z" fill="#a3c36b"/></g>
+  <g fill="#193e2d" font-family="Arial, sans-serif" font-weight="700" font-size="128" letter-spacing="-5"><text x="100" y="320">Word</text><text x="100" y="455">Sprout.</text></g>
+  <text x="106" y="555" fill="#193e2d" font-family="Arial, sans-serif" font-size="23" letter-spacing="5">A LEARNING GAME FOR KIDS</text>
+  <rect x="100" y="90" width="207" height="43" rx="21" fill="#193e2d"/>
+  <text x="124" y="119" fill="#f5f3e9" font-family="Arial, sans-serif" font-size="18" letter-spacing="2">COMING SOON</text>
+</svg>

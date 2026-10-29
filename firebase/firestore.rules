@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '') == 'matthewiv.codes@gmail.com';
+    }
+    function publicMessage(message) {
+      return message.status == 'approved' && message.publicConsent == true;
+    }
+    match /voiceSubmitters/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['lastSubmitted', 'recordingId'])
+        && request.resource.data.keys().hasOnly(['lastSubmitted', 'recordingId'])
+        && request.resource.data.lastSubmitted == request.time
+        && request.resource.data.recordingId is string
+        && request.resource.data.recordingId.size() == 20
+        && (!exists(/databases/$(database)/documents/voiceSubmitters/$(uid))
+          || resource.data.lastSubmitted + duration.value(60, 's') <= request.time);
+    }
+    match /voiceMessages/{id} {
+      function owner() { return signedIn() && resource.data.ownerId == request.auth.uid; }
+      allow get: if admin() || owner() || publicMessage(resource.data);
+      allow list: if request.query.limit <= 30 && (admin() || publicMessage(resource.data));
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll(['ownerId', 'displayName', 'durationSeconds', 'publicConsent', 'status', 'createdAt', 'reviewedAt', 'audioSize', 'contentType'])
+        && request.resource.data.keys().hasOnly(['ownerId', 'displayName', 'durationSeconds', 'publicConsent', 'status', 'createdAt', 'reviewedAt', 'audioSize', 'contentType'])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0 && request.resource.data.displayName.size() <= 40
+        && request.resource.data.durationSeconds is number
+        && request.resource.data.durationSeconds > 0 && request.resource.data.durationSeconds <= 60
+        && request.resource.data.publicConsent is bool
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time && request.resource.data.reviewedAt == null
+        && request.resource.data.audioSize is int
+        && request.resource.data.audioSize > 0 && request.resource.data.audioSize <= 700 * 1024
+        && request.resource.data.contentType is string
+        && request.resource.data.contentType.matches('audio/(webm|mp4|ogg)(;.*)?')
+        && getAfter(/databases/$(database)/documents/voiceSubmitters/$(request.auth.uid)).data.lastSubmitted == request.time
+        && getAfter(/databases/$(database)/documents/voiceSubmitters/$(request.auth.uid)).data.recordingId == id
+        && getAfter(/databases/$(database)/documents/voiceMessages/$(id)/voiceAudio/clip).data.data.size() == request.resource.data.audioSize;
+      allow update: if admin()
+        && request.resource.data.status in ['pending', 'approved', 'rejected']
+        && (request.resource.data.status != 'approved' || resource.data.publicConsent == true)
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt']);
+
+      match /voiceAudio/{audioId} {
+        function message() { return get(/databases/$(database)/documents/voiceMessages/$(id)).data; }
+        function submittedMessage() { return getAfter(/databases/$(database)/documents/voiceMessages/$(id)).data; }
+        allow get: if audioId == 'clip' && (admin()
+          || (signedIn() && message().ownerId == request.auth.uid)
+          || publicMessage(message()));
+        // Audio and metadata must be created in the same batch; neither can be replaced.
+        allow create: if audioId == 'clip' && signedIn()
+          && !exists(/databases/$(database)/documents/voiceMessages/$(id))
+          && request.resource.data.keys().hasAll(['data'])
+          && request.resource.data.keys().hasOnly(['data'])
+          && request.resource.data.data is bytes
+          && request.resource.data.data.size() > 0 && request.resource.data.data.size() <= 700 * 1024
+          && submittedMessage().ownerId == request.auth.uid
+          && submittedMessage().status == 'pending'
+          && submittedMessage().createdAt == request.time
+          && submittedMessage().audioSize == request.resource.data.data.size();
+        allow list, update, delete: if false;
+      }
+    }
+  }
+}
