@@ -4,6 +4,8 @@ import Link from "next/link";
 import { FaApple, FaGooglePlay } from "react-icons/fa";
 import styles from "./word-sprout.module.css";
 import WordSproutHeader from "./WordSproutHeader";
+import WordSproutLegalLinks from "./WordSproutLegalLinks";
+import officialBackground from "@/public/images/mobile_games/word-sprout/wordSproutBackground.png";
 
 const appIcon = "/images/mobile_games/wordSprout/wordsprout_icon.png";
 
@@ -17,16 +19,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-function Sprout({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className}>
-      <path d="M40 69V38" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-      <path d="M40 46C14 46 9 25 9 25c28-6 31 21 31 21Z" fill="#84ad5b" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M40 37C40 11 66 9 66 9c2 27-26 28-26 28Z" fill="#d1ea71" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function StoreAvailability() {
   return (
@@ -59,35 +51,16 @@ export default function WordSproutPage() {
           <p className={styles.availability}>Something good is growing. Coming soon to iOS and Android.</p>
         </div>
 
-        <figure className={styles.productFigure}>
-          <div className={styles.stage}>
-            <div aria-hidden="true" className={`${styles.floatingCard} ${styles.leftCard}`}>
-              <span className={styles.cardLabel}>Made for curious little minds</span>
-              <div className={styles.letterTiles}>{["W", "O", "R", "D"].map((letter) => <span key={letter}>{letter}</span>)}</div>
-              <p>A little play.<br /><strong>A little possibility.</strong></p>
-            </div>
-
-            <div className={styles.phone} aria-hidden="true">
-              <div className={styles.phoneScreen}>
-                <span className={styles.phoneIsland} />
-                <span className={styles.phoneCaption}>A new beginning</span>
-                <Image src={appIcon} alt="" width={1254} height={1254} priority sizes="(min-width: 768px) 128px, 104px" className={styles.phoneIcon} />
-                <span className={styles.phoneTitle}>Word<br />Sprout.</span>
-                <Sprout className={styles.phoneSprout} />
-                <span className={styles.phoneStatus}>Growing toward launch</span>
-                <span className={styles.phoneHome} />
-              </div>
-            </div>
-
-            <div aria-hidden="true" className={`${styles.floatingCard} ${styles.rightCard}`}>
-              <div className={styles.cardHeading}><span>Room to grow</span><span>✳</span></div>
-              <Sprout className="mx-auto my-5 h-24 w-24 text-[#193e2d]" />
-              <p>Word Sprout</p>
-              <span className={styles.cardPill}>Kids&apos; learning game</span>
-            </div>
-          </div>
-          <figcaption className={styles.previewCaption}>Branded preview · Gameplay screenshots coming soon</figcaption>
-        </figure>
+        <div className={styles.heroArtwork}>
+          <Image
+            src={officialBackground}
+            alt="Word Sprout official logo on a bright green background"
+            fill
+            priority
+            sizes="(max-width: 767px) 100vw, 60vw"
+            className={styles.officialBackground}
+          />
+        </div>
       </section>
 
       <section id="launch" aria-labelledby="launch-heading" className={styles.launch}>
@@ -120,10 +93,10 @@ export default function WordSproutPage() {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <p className={styles.footerBrand}>Word Sprout<span>© 2026 Matthew McDaniel</span></p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <a href="mailto:matthew.mcdanieliv@gmail.com?subject=Word%20Sprout" className={styles.textLink}>Contact &amp; support</a>
+          <nav aria-label="Word Sprout policies and support" className={styles.footerLinks}>
+            <WordSproutLegalLinks />
             <Link href="/" className={styles.textLink}>Back to portfolio</Link>
-          </div>
+          </nav>
         </div>
       </footer>
     </div>

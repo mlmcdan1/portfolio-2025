@@ -31,42 +31,33 @@
 .menu nav a { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 0.5rem; padding: 0.65rem 0.75rem; font-size: 0.875rem; }
 .menu nav a:hover { background: #eff5e6; }
 
-.hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero::before { content: ''; position: absolute; z-index: -1; inset: 13rem 0 0; background: radial-gradient(ellipse 48% 60% at 45% 85%, #d5ef68 0%, #dff4a5 32%, transparent 90%), radial-gradient(ellipse 40% 48% at 80% 85%, #ccebd8 0%, transparent 100%); pointer-events: none; }
-.intro { position: relative; z-index: 2; max-width: 58rem; margin: 0 auto; padding: 4.5rem 1.25rem 0; text-align: center; }
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: min(88rem, calc(100% - 3rem));
+    min-height: 42rem;
+    margin: 2rem auto 0;
+    overflow: hidden;
+    border: 1px solid #173e2d15;
+    border-radius: 2rem;
+    background: #aef55e;
+}
+.intro { position: relative; z-index: 2; padding: 4.5rem 0 4.5rem clamp(2rem, 5vw, 5rem); }
+.heroArtwork { position: absolute; z-index: -1; inset: 0 0 0 40%; overflow: hidden; }
+.officialBackground { object-fit: cover; object-position: center; transform: scale(1.35); }
 .eyebrow { font-size: 0.7rem; font-weight: 500; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; }
 .headline { margin-top: 1.25rem; color: #102a1d; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2.75rem, 5.8vw, 5.5rem); font-weight: 500; line-height: 1.03; letter-spacing: -0.055em; }
-.description { max-width: 29rem; margin: 1.25rem auto 0; color: #45604e; font-size: 1rem; line-height: 1.65; }
-.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-top: 1.75rem; }
+.description { max-width: 29rem; margin: 1.25rem 0 0; color: #45604e; font-size: 1rem; line-height: 1.65; }
+.stores { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.85rem; margin-top: 1.75rem; }
 .storeBadge { display: flex; min-width: 10.5rem; align-items: center; justify-content: center; gap: 0.7rem; border: 1px solid #202920; border-radius: 0.6rem; padding: 0.6rem 1rem; background: #101711; color: #fff; text-align: left; }
 .storeBadge span { display: block; font-size: 0.6rem; line-height: 1.4; }
 .storeBadge strong { display: block; font-size: 1.1rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; }
 .availability { margin-top: 1rem; color: #45604e; font-size: 0.75rem; line-height: 1.6; }
 
-.productFigure { margin-top: 1rem; }
-.stage { position: relative; width: min(72rem, 100%); height: 42rem; margin: 0 auto; }
-.phone { position: absolute; z-index: 2; top: 2.5rem; left: 50%; width: 17.75rem; aspect-ratio: 0.49; transform: translateX(-50%) rotate(-13deg); border: 3px solid #5f625e; border-radius: 3rem; padding: 0.5rem; background: #131514; box-shadow: 10px 18px 0 -8px #242724, 25px 35px 45px -15px #173e2d55; }
-.phoneScreen { position: relative; display: flex; height: 100%; flex-direction: column; align-items: center; overflow: hidden; border-radius: 2.35rem; padding: 4rem 1rem 1.75rem; background: linear-gradient(155deg, #fafcf3, #e8f2cc); }
-.phoneIsland { position: absolute; top: 0.75rem; left: 50%; width: 5.5rem; height: 1.4rem; transform: translateX(-50%); border-radius: 2rem; background: #121513; }
-.phoneCaption { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; }
-.phoneIcon { width: 7.5rem; height: 7.5rem; margin-top: 1.75rem; border-radius: 1.8rem; box-shadow: 0 10px 18px -10px #173e2d66; }
-.phoneTitle { margin-top: 1.25rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: 2.9rem; font-weight: 700; line-height: 0.9; letter-spacing: -0.06em; text-align: center; }
-.phoneSprout { width: 3.75rem; height: 3.75rem; margin-top: 1.5rem; }
-.phoneStatus { margin-top: auto; border-top: 1px solid #173e2d25; padding-top: 1rem; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.phoneHome { position: absolute; bottom: 0.6rem; width: 5rem; height: 0.22rem; border-radius: 1rem; background: #183421; }
-.floatingCard { position: absolute; z-index: 1; width: 15rem; border: 1px solid #f2f3ed; border-radius: 1.6rem; padding: 1.5rem; background: #fff; box-shadow: 0 20px 45px -25px #183c3a45; }
-.leftCard { top: 11rem; left: 1.75rem; transform: rotate(-5deg); }
-.rightCard { top: 6rem; right: 1.75rem; transform: rotate(6deg); }
-.cardLabel { font-size: 0.65rem; color: #5c6c5e; }
-.letterTiles { display: flex; gap: 0.4rem; margin: 1.5rem 0; }
-.letterTiles span { display: flex; width: 2.35rem; height: 2.65rem; align-items: center; justify-content: center; border-radius: 0.5rem; background: #edf4d9; color: #193e2d; box-shadow: 0 3px 0 #cbd6ac; font-size: 1.3rem; font-weight: 600; }
-.floatingCard p { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.2rem; line-height: 1.25; }
-.floatingCard strong { font-weight: 600; }
-.cardHeading { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.7rem; }
-.cardPill { display: inline-block; margin-top: 0.9rem; border-radius: 1rem; padding: 0.4rem 0.7rem; background: #eff5e5; font-size: 0.6rem; }
-.previewCaption { padding: 0.5rem 1.25rem 1.5rem; font-size: 0.65rem; line-height: 1.6; letter-spacing: 0.05em; text-align: center; text-transform: uppercase; color: #4b624f; }
-
-.launch { scroll-margin-top: 2rem; background: #f1f5e9; }
+.launch { margin-top: 2rem; scroll-margin-top: 2rem; background: #f1f5e9; }
 .launchInner, .maker { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 72rem; margin: 0 auto; padding: 5rem 2rem; }
 .sectionHeading { margin-top: 1.25rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2.2rem, 3.6vw, 3.2rem); font-weight: 500; line-height: 1.07; letter-spacing: -0.04em; }
 .maker { scroll-margin-top: 2rem; }
@@ -76,35 +67,33 @@
 .footerInner { display: flex; max-width: 72rem; align-items: center; justify-content: space-between; gap: 1.5rem; margin: 0 auto; padding: 2rem; }
 .footerBrand { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.25rem; font-weight: 700; }
 .footerBrand span { display: block; padding-top: 0.25rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 400; color: #45604e; }
+.footerLinks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 1.5rem; font-size: 0.875rem; }
+.footerLinks a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.footerLinks a:hover { color: #547a3e; }
 
-@media (max-width: 1023px) {
-    .floatingCard { width: 12rem; padding: 1.2rem; }
-    .leftCard { left: 1.5rem; }
-    .rightCard { right: 1.5rem; }
-    .letterTiles { gap: 0.3rem; }
-    .letterTiles span { width: 1.9rem; height: 2.3rem; }
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero { min-height: 36rem; }
+    .intro { padding-left: 2rem; }
+    .headline { font-size: 3.5rem; }
+    .heroArtwork { left: 45%; }
 }
 
 @media (max-width: 767px) {
-    .intro { padding-top: 3.5rem; }
-    .stage { height: 36rem; }
-    .phone { top: 2.5rem; width: 15rem; border-radius: 2.6rem; }
-    .phoneScreen { border-radius: 2rem; padding-top: 3.5rem; }
-    .phoneIcon { width: 6.5rem; height: 6.5rem; margin-top: 1.25rem; border-radius: 1.5rem; }
-    .phoneTitle { font-size: 2.4rem; }
-    .phoneSprout { width: 3rem; height: 3rem; margin-top: 1rem; }
-    .phoneStatus { padding-top: 0.6rem; font-size: 0.5rem; }
-    .floatingCard { display: none; }
+    .hero { grid-template-columns: 1fr; width: calc(100% - 1.5rem); min-height: 0; margin-top: 1.25rem; border-radius: 1.5rem; }
+    .heroArtwork { position: relative; z-index: 0; inset: auto; grid-row: 1; width: 100%; height: clamp(14rem, 60vw, 24rem); }
+    .intro { padding: 0 1.5rem 3rem; text-align: center; }
+    .headline { font-size: clamp(2.75rem, 8vw, 4rem); }
+    .description { margin-right: auto; margin-left: auto; }
+    .stores { justify-content: center; }
+    .launch { margin-top: 1.25rem; }
     .launchInner, .maker { grid-template-columns: 1fr; gap: 2rem; padding: 3.5rem 1.25rem; }
     .footerInner { align-items: flex-start; flex-direction: column; padding: 2rem 1.25rem; }
+    .footerLinks { justify-content: flex-start; }
 }
 
 @media (max-width: 359px) {
+    .intro { padding-right: 1rem; padding-left: 1rem; }
     .headline { font-size: 2.6rem; }
     .stores { gap: 0.6rem; }
     .storeBadge { min-width: 9.5rem; }
-    .phone { width: 13.5rem; }
-    .phoneIcon { width: 5.5rem; height: 5.5rem; }
-    .phoneTitle { font-size: 2.2rem; }
-    .phoneSprout { width: 2.5rem; height: 2.5rem; }
 }

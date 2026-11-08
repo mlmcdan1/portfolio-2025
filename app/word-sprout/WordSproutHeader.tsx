@@ -45,7 +45,10 @@ export default function WordSproutHeader({ appIcon }: { appIcon: string }) {
           <nav id="word-sprout-navigation" aria-label="Word Sprout navigation" onClick={() => setOpen(false)}>
             <a href="#launch">Launch details <span aria-hidden="true">↓</span></a>
             <a href="#maker">Meet the maker <span aria-hidden="true">↓</span></a>
-            <a href="mailto:matthew.mcdanieliv@gmail.com?subject=Word%20Sprout">Contact &amp; support <span aria-hidden="true">↗</span></a>
+            <Link href="/word-sprout/support">Contact &amp; support <span aria-hidden="true">↗</span></Link>
+            <Link href="/word-sprout/privacy">Privacy policy <span aria-hidden="true">↗</span></Link>
+            <Link href="/word-sprout/terms">Terms of Service <span aria-hidden="true">↗</span></Link>
+            <Link href="/word-sprout/delete-account">Delete account <span aria-hidden="true">↗</span></Link>
             <Link href="/">Matthew&apos;s portfolio <span aria-hidden="true">↗</span></Link>
           </nav>
         ) : null}
